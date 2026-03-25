@@ -7,10 +7,9 @@ interface InputBoxProps {
   problemState: ProblemState;
   onSubmit: (answer: string) => void;
   onHint: () => void;
-  onShowSolution: () => void;
   onNext: () => void;
+  onComplete: () => void;
   maxHints: number;
-  solutionBeingShown: boolean;
   isLastProblem: boolean;
 }
 
@@ -18,10 +17,9 @@ export default function InputBox({
   problemState,
   onSubmit,
   onHint,
-  onShowSolution,
   onNext,
+  onComplete,
   maxHints,
-  solutionBeingShown,
   isLastProblem,
 }: InputBoxProps) {
   const [inputValue, setInputValue] = useState('');
@@ -107,20 +105,10 @@ export default function InputBox({
                 </span>
               )}
             </button>
-
-            {!solutionBeingShown && (
-              <button
-                onClick={onShowSolution}
-                className="flex items-center gap-1.5 px-4 py-2 rounded font-bold text-sm
-                  bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50 transition-all duration-150"
-              >
-                📖 Tunjukkan solusi
-              </button>
-            )}
           </>
         )}
 
-        {(answered || solutionBeingShown) && !isLastProblem && (
+        {answered && !isLastProblem && (
           <button
             onClick={onNext}
             className="flex items-center gap-1.5 px-6 py-2 rounded font-bold text-sm
@@ -129,10 +117,14 @@ export default function InputBox({
             Berikutnya →
           </button>
         )}
-        {(answered || solutionBeingShown) && isLastProblem && (
-          <div className="flex items-center gap-2 px-4 py-2 rounded bg-emerald-50 border border-emerald-200">
-            <span className="text-emerald-700 text-sm font-bold">🏆 Topic Complete!</span>
-          </div>
+        {answered && isLastProblem && (
+          <button
+            onClick={onComplete}
+            className="flex items-center gap-1.5 px-6 py-2 rounded font-bold text-sm
+              bg-emerald-600 hover:bg-emerald-700 text-white transition-all duration-150 active:scale-95 shadow-sm"
+          >
+            Selesai Latihan →
+          </button>
         )}
       </div>
     </div>

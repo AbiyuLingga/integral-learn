@@ -5,11 +5,12 @@ import MathDisplay from './MathDisplay';
 interface HintPanelProps {
   steps: Step[];
   hintsRevealed: number;
+  answerDisplay: string;
   onRevealHint: () => void;
   onExplain: (stepIndex: number) => void;
 }
 
-export default function HintPanel({ steps, hintsRevealed, onRevealHint, onExplain }: HintPanelProps) {
+export default function HintPanel({ steps, hintsRevealed, answerDisplay, onRevealHint, onExplain }: HintPanelProps) {
   if (hintsRevealed === 0) return null;
 
   const revealed = steps.slice(0, hintsRevealed);
@@ -49,7 +50,7 @@ export default function HintPanel({ steps, hintsRevealed, onRevealHint, onExplai
         ))}
       </div>
 
-      {hintsRevealed < steps.length && (
+      {hintsRevealed < steps.length ? (
         <button
           onClick={onRevealHint}
           className="mt-6 w-full py-2.5 rounded border-2 border-gray-300 text-gray-700
@@ -59,6 +60,13 @@ export default function HintPanel({ steps, hintsRevealed, onRevealHint, onExplai
           <span>Ungkapkan Langkah {hintsRevealed + 1}</span>
           <span className="text-xs text-gray-400 font-normal">→ {steps[hintsRevealed].title}</span>
         </button>
+      ) : (
+        <div className="mt-6 bg-emerald-50 border border-emerald-200 rounded-lg p-5 animate-fade-in">
+          <p className="text-emerald-700 text-xs mb-3 font-bold uppercase tracking-wider flex items-center gap-2">
+            <span>✅</span> Jawaban Akhir
+          </p>
+          <MathDisplay math={answerDisplay} block className="text-emerald-900 text-[22px]" />
+        </div>
       )}
     </div>
   );
