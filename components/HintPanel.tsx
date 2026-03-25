@@ -15,35 +15,35 @@ export default function HintPanel({ steps, hintsRevealed, onRevealHint, onExplai
   const revealed = steps.slice(0, hintsRevealed);
 
   return (
-    <div className="bg-[#161b27] border border-amber-500/20 rounded-2xl p-6 mb-5 shadow-xl">
+    <div className="bg-white border border-gray-200 rounded-lg p-6 mb-5 shadow-sm">
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-amber-400">💡</span>
-        <p className="text-amber-400 font-semibold text-sm">Hints</p>
-        <span className="text-slate-600 text-xs">({hintsRevealed} of {steps.length} revealed)</span>
+        <span className="text-[#1865f2]">💡</span>
+        <p className="text-gray-700 font-bold text-sm">Petunjuk</p>
+        <span className="text-gray-500 text-xs">({hintsRevealed} dari {steps.length} terungkap)</span>
       </div>
 
       <div className="space-y-4">
         {revealed.map((step, idx) => (
           <div
             key={idx}
-            className="border-l-2 border-indigo-500/40 pl-4 animate-fade-in"
+            className="border-l-[3px] border-[#1865f2] pl-4 animate-fade-in"
           >
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-5 h-5 rounded-full bg-indigo-600/30 border border-indigo-500/40
-                flex items-center justify-center text-indigo-400 text-xs font-bold flex-shrink-0">
+              <span className="w-6 h-6 rounded-full bg-[#f1f5fb] text-[#1865f2]
+                flex items-center justify-center text-xs font-bold flex-shrink-0">
                 {idx + 1}
               </span>
-              <p className="text-slate-300 text-sm font-semibold">{step.title}</p>
+              <p className="text-gray-800 text-sm font-bold">{step.title}</p>
             </div>
-            <div className="bg-[#0f1117] rounded-lg px-4 py-2.5 mb-2 border border-slate-700/40">
-              <MathDisplay math={step.content} block className="text-slate-100 text-sm" />
+            <div className="bg-[#f9f9fa] rounded-lg px-4 py-3 mb-2">
+              <MathDisplay math={step.content} block className="text-gray-900 text-sm" />
             </div>
             <button
               onClick={() => onExplain(idx)}
-              className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1
+              className="text-xs text-[#1865f2] hover:text-[#0c56d0] font-bold flex items-center gap-1
                 hover:underline transition-colors"
             >
-              👉 Explain this step deeper
+              👉 Jelaskan langkah ini lebih dalam
             </button>
           </div>
         ))}
@@ -52,12 +52,12 @@ export default function HintPanel({ steps, hintsRevealed, onRevealHint, onExplai
       {hintsRevealed < steps.length && (
         <button
           onClick={onRevealHint}
-          className="mt-4 w-full py-2.5 rounded-xl border border-amber-500/30 text-amber-400
-            text-sm font-medium hover:bg-amber-500/10 transition-all duration-150 flex items-center
+          className="mt-6 w-full py-2.5 rounded border-2 border-gray-300 text-gray-700
+            text-sm font-bold hover:bg-gray-50 transition-all duration-150 flex items-center
             justify-center gap-2"
         >
-          <span>Reveal Step {hintsRevealed + 1}</span>
-          <span className="text-xs text-amber-500/60">→ {steps[hintsRevealed].title}</span>
+          <span>Ungkapkan Langkah {hintsRevealed + 1}</span>
+          <span className="text-xs text-gray-400 font-normal">→ {steps[hintsRevealed].title}</span>
         </button>
       )}
     </div>

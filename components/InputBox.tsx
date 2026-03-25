@@ -37,25 +37,25 @@ export default function InputBox({
   const hintsLeft = maxHints - hintsRevealed;
 
   return (
-    <div className="bg-[#161b27] border border-slate-700/50 rounded-2xl p-6 mb-5 shadow-xl">
-      <p className="text-slate-400 text-xs uppercase tracking-widest mb-3">Your Answer</p>
+    <div className="bg-white border border-gray-200 rounded-lg p-6 mb-5 shadow-sm">
+      <p className="text-gray-500 text-xs font-bold uppercase tracking-widest mb-3">Your Answer</p>
 
       {/* Feedback Banner */}
       {feedback === 'correct' || answered ? (
-        <div className="flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-4 py-3 mb-4 animate-pulse-once">
+        <div className="flex items-center gap-3 bg-[#e8f5e9] border border-[#4caf50] rounded-lg px-4 py-3 mb-4 animate-pulse-once">
           <span className="text-2xl">🎉</span>
           <div>
-            <p className="text-emerald-400 font-bold text-sm">Correct! Well done!</p>
-            <p className="text-emerald-500/70 text-xs">+10 XP earned</p>
+            <p className="text-[#2e7d32] font-bold text-sm">Correct! Well done!</p>
+            <p className="text-[#388e3c] text-xs">+10 XP earned</p>
           </div>
         </div>
       ) : feedback === 'wrong' ? (
-        <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3 mb-4">
+        <div className="flex items-center gap-3 bg-[#ffebee] border border-[#f44336] rounded-lg px-4 py-3 mb-4">
           <span className="text-2xl">🔁</span>
           <div>
-            <p className="text-red-400 font-bold text-sm">Try again!</p>
+            <p className="text-[#c62828] font-bold text-sm">Try again!</p>
             {attempts >= 2 && (
-              <p className="text-red-400/60 text-xs mt-0.5">
+              <p className="text-[#d32f2f] text-xs mt-0.5">
                 Need help? → Click "Get a Hint" below
               </p>
             )}
@@ -71,39 +71,39 @@ export default function InputBox({
             value={inputValue}
             onChange={e => setInputValue(e.target.value)}
             placeholder="Type your answer (e.g. x^2+C or 1/4)"
-            className="flex-1 bg-[#0f1117] border border-slate-700 rounded-xl px-4 py-3 text-white
-              placeholder-slate-600 text-sm outline-none focus:border-indigo-500 transition-colors"
+            className="flex-1 bg-white border-2 border-gray-300 rounded-md px-4 py-3 text-gray-900
+              placeholder-gray-400 text-sm outline-none focus:border-[#1865f2] transition-colors"
           />
           <button
             type="submit"
-            className="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 active:scale-95
-              text-white font-semibold text-sm rounded-xl transition-all duration-150 whitespace-nowrap"
+            className="px-6 py-3 bg-[#1865f2] hover:bg-[#0c56d0] active:scale-95
+              text-white font-bold text-sm rounded shadow-sm transition-all duration-150 whitespace-nowrap"
           >
-            Submit
+            Memeriksa
           </button>
         </form>
       )}
 
-      <p className="text-slate-600 text-xs mb-4">
-        💡 Write the answer in plain text, e.g. <code className="text-slate-500">sin^2(x)/2+C</code> or <code className="text-slate-500">e^(3x)/3+C</code>. The +C is optional.
+      <p className="text-gray-500 text-xs mb-4">
+        💡 Write the answer in plain text, e.g. <code className="text-gray-700 bg-gray-100 px-1 rounded">sin^2(x)/2+C</code>. The +C is optional.
       </p>
 
       {/* Action buttons */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3 mt-6">
         {!answered && (
           <>
             <button
               onClick={onHint}
               disabled={hintsLeft === 0}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-150
+              className={`flex items-center gap-1.5 px-4 py-2 rounded font-bold text-sm transition-all duration-150
                 ${hintsLeft > 0
-                  ? 'bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20'
-                  : 'bg-slate-800 border border-slate-700 text-slate-600 cursor-not-allowed'}`}
+                  ? 'bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50'
+                  : 'bg-gray-100 border-2 border-gray-200 text-gray-400 cursor-not-allowed'}`}
             >
-              💡 Get a Hint
+              💡 Dapatkan petunjuk
               {hintsLeft > 0 && (
-                <span className="bg-amber-500/20 text-amber-400 text-xs px-1.5 rounded-full">
-                  {hintsLeft} left
+                <span className="bg-gray-100 text-gray-600 border border-gray-200 text-xs px-2 py-0.5 rounded-full ml-1">
+                  {hintsLeft} sisa
                 </span>
               )}
             </button>
@@ -111,11 +111,10 @@ export default function InputBox({
             {!solutionBeingShown && (
               <button
                 onClick={onShowSolution}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium
-                  bg-slate-700/40 border border-slate-600 text-slate-400 hover:text-slate-200
-                  hover:bg-slate-700/60 transition-all duration-150"
+                className="flex items-center gap-1.5 px-4 py-2 rounded font-bold text-sm
+                  bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50 transition-all duration-150"
               >
-                📖 Show Solution
+                📖 Tunjukkan solusi
               </button>
             )}
           </>
@@ -124,15 +123,15 @@ export default function InputBox({
         {(answered || solutionBeingShown) && !isLastProblem && (
           <button
             onClick={onNext}
-            className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-sm font-semibold
-              bg-indigo-600 hover:bg-indigo-500 text-white transition-all duration-150 active:scale-95"
+            className="flex items-center gap-1.5 px-6 py-2 rounded font-bold text-sm
+              bg-[#1865f2] hover:bg-[#0c56d0] text-white transition-all duration-150 active:scale-95 shadow-sm"
           >
-            Next Problem →
+            Berikutnya →
           </button>
         )}
         {(answered || solutionBeingShown) && isLastProblem && (
-          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-            <span className="text-emerald-400 text-sm font-semibold">🏆 Topic Complete!</span>
+          <div className="flex items-center gap-2 px-4 py-2 rounded bg-emerald-50 border border-emerald-200">
+            <span className="text-emerald-700 text-sm font-bold">🏆 Topic Complete!</span>
           </div>
         )}
       </div>

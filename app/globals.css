@@ -3,6 +3,9 @@
 
 :root {
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --bg-color: #ffffff;
+  --text-color: #21242c;
+  --border-color: #e6e8ed;
 }
 
 * {
@@ -11,23 +14,24 @@
 
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
-  background-color: #0f1117;
-  color: #e2e8f0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar matching light theme */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #161b27;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #94a3b8;
 }
 
 /* Animations */
@@ -42,9 +46,9 @@ body {
 }
 
 @keyframes pulseOnce {
-  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4); }
-  70%  { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(24, 101, 242, 0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(24, 101, 242, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(24, 101, 242, 0); }
 }
 
 .animate-fade-in {
@@ -59,7 +63,18 @@ body {
   animation: pulseOnce 0.8s ease-out;
 }
 
-/* KaTeX overrides for dark theme */
+/* Light theme overrides for custom Khan colors */
+.bg-khan-blue { background-color: #1865f2; }
+.text-khan-blue { color: #1865f2; }
+.border-khan-blue { border-color: #1865f2; }
+
+.bg-khan-page { background-color: #ffffff; }
+.bg-khan-light-blue { background-color: #f1f5fb; }
+
+/* Legend badge colors */
+.legend-menguasai { background-color: #5c4a9b; }
+
+/* KaTeX light theme */
 .katex {
-  color: inherit;
+  color: #21242c;
 }
